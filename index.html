@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi 2026 · Recuerdos del año</title>
+  <meta name="description" content="Un álbum en línea con los momentos, canciones y detalles que marcaron 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav" aria-label="Secciones">
+    <a href="#timeline">Momentos</a>
+    <a href="#musica">Música</a>
+    <a href="#detalles">Detalles</a>
+    <a href="#cierre">Cierre</a>
+  </nav>
+
+  <header id="hero" class="hero">
+    <p class="hero-year" aria-hidden="true">2026</p>
+    <div class="hero-body">
+      <h1>Tu nombre o apodo</h1>
+      <p class="hero-phrase">Un año de cosas pequeñas que se quedaron.</p>
+      <a class="btn" href="#timeline">
+        <span>Ver mi año</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="timeline" class="section" aria-labelledby="t-title">
+      <h2 id="t-title">Momentos del año</h2>
+      <div id="timeline-list" class="timeline"></div>
+    </section>
+
+    <section id="musica" class="section section-alt" aria-labelledby="m-title">
+      <h2 id="m-title">Canciones del año</h2>
+      <ul id="music-list" class="songs"></ul>
+    </section>
+
+    <section id="detalles" class="section" aria-labelledby="d-title">
+      <h2 id="d-title">Cápsula del año</h2>
+      <div class="capsule">
+        <div class="cap cap-counter">
+          <p class="cap-num" id="days-count">0</p>
+          <p class="cap-label">días vividos en 2026</p>
+        </div>
+        <div class="cap cap-quote">
+          <p id="cap-phrase"></p>
+        </div>
+        <div class="cap">
+          <h3>Lugares</h3>
+          <ul id="cap-places" class="chips"></ul>
+        </div>
+        <div class="cap">
+          <h3>Notas</h3>
+          <ul id="cap-notes" class="notes"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="cierre" class="closing">
+    <p class="closing-text" id="closing-text"></p>
+    <a class="btn btn-light" href="#hero">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6m0 0-6 6m6-6 6 6"/></svg>
+      <span>Volver arriba</span>
+    </a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
