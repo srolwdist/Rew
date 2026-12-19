@@ -1,33 +1,39 @@
 /* ============================================================
-   EDITA AQUÍ TU CONTENIDO. El resto del archivo no hace falta tocarlo.
+   EDITA AQUÍ TU CONTENIDO. Las fechas y textos son de ejemplo:
+   cámbialos por los reales (venta de boletos en mayo, concierto en septiembre).
    Fotos: guárdalas en assets/img/ (WebP o JPEG comprimido, ~1200 px de ancho).
-   Si una foto no existe, la tarjeta muestra un fondo azul en su lugar.
+   Si una foto no existe, la tarjeta muestra un fondo de franjas.
    Evita datos sensibles: en GitHub Pages público todo es visible.
    ============================================================ */
 
+const trip = {
+  saleDate: "2026-05-16",     // día en que salieron los boletos
+  concertDate: "2026-09-12"   // día del concierto
+};
+
 const moments = [
-  { date: "2026-01-04", title: "Primer plan del año",   context: "Empezamos con el pie derecho.",   photo: "assets/img/01-enero.webp" },
-  { date: "2026-02-14", title: "Un día cualquiera",     context: "De los que no se planean.",       photo: "assets/img/02-febrero.webp" },
-  { date: "2026-04-10", title: "Escapada de primavera", context: "Camino, risas y mala orientación.", photo: "assets/img/03-abril.webp" },
-  { date: "2026-04-28", title: "Algo que celebramos",   context: "Valió cada esfuerzo.",            photo: "assets/img/04-abril.webp" },
-  { date: "2026-07-19", title: "Vacaciones",            context: "El mejor atardecer del año.",     photo: "assets/img/05-julio.webp" },
-  { date: "2026-09-15", title: "Noche de fiesta",       context: "Con la gente que importa.",       photo: "assets/img/06-septiembre.webp" },
-  { date: "2026-12-12", title: "Cena de fin de año",    context: "Cerrando con todos juntos.",      photo: "assets/img/07-diciembre.webp" }
+  { date: "2026-05-16", title: "Se abrió la venta",       context: "Fila virtual, nervios y mucha fe.",        photo: "assets/img/01-venta.webp" },
+  { date: "2026-05-16", title: "¡Conseguimos boletos!",   context: "Capturas de pantalla antes de respirar.",  photo: "assets/img/02-boletos.webp" },
+  { date: "2026-06-20", title: "Cuenta regresiva",        context: "Primer repaso de canciones del setlist.",  photo: "assets/img/03-cuenta.webp" },
+  { date: "2026-07-25", title: "Maratón de videos",       context: "Los de siempre, otra vez.",                photo: "assets/img/04-maraton.webp" },
+  { date: "2026-08-30", title: "Preparando el look",      context: "Outfit listo, merch lista.",               photo: "assets/img/05-look.webp" },
+  { date: "2026-09-12", title: "El día del concierto",    context: "Lo esperamos cuatro meses. Valió cada día.", photo: "assets/img/06-concierto.webp", final: true }
 ];
 
+// Títulos de ejemplo; cambia los enlaces por los exactos de Spotify o YouTube.
 const songs = [
-  { title: "Título de la canción 1", artist: "Artista", why: "La escuché en el viaje de abril.",  url: "https://open.spotify.com/" },
-  { title: "Título de la canción 2", artist: "Artista", why: "Sonaba en todas partes en verano.", url: "https://www.youtube.com/" },
-  { title: "Título de la canción 3", artist: "Artista", why: "Me acompañó en días largos.",       url: "https://open.spotify.com/" }
+  { title: "God's Menu",    artist: "Stray Kids", why: "La primera que cantamos juntas.",     url: "https://www.youtube.com/results?search_query=Stray+Kids+God%27s+Menu" },
+  { title: "Chk Chk Boom",  artist: "Stray Kids", why: "La que sonó toda la cuenta regresiva.", url: "https://www.youtube.com/results?search_query=Stray+Kids+Chk+Chk+Boom" },
+  { title: "Lalalala",      artist: "Stray Kids", why: "Para gritar en el concierto.",         url: "https://www.youtube.com/results?search_query=Stray+Kids+Lalalala" }
 ];
 
 const capsule = {
-  phrase: "Lo importante casi nunca avisa.",
-  places: ["Mi ciudad", "La playa", "Casa de mis abuelos"],
-  notes: ["Aprendí a descansar sin culpa.", "Mejor café del año: el de la esquina.", "Meta para 2027: más fotos, menos pantalla."]
+  phrase: "Stay con Stay.",
+  places: ["La sala de espera virtual", "Nuestra ciudad", "El recinto del concierto"],
+  notes: ["Lo más difícil: esperar la fila virtual.", "Lo mejor: cantar todo, sin pena.", "Siguiente meta: otro concierto, juntas."]
 };
 
-const closing = "Gracias por ser parte de este año. Nos vemos en el siguiente.";
+const closing = "Gracias por hacer de este camino lo mejor del año, Thayli. Te quiero.";
 
 /* ============================================================
    Código (no necesitas editarlo)
@@ -35,6 +41,7 @@ const closing = "Gracias por ser parte de este año. Nos vemos en el siguiente."
 
 const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const $ = (id) => document.getElementById(id);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
@@ -48,7 +55,6 @@ function parseDate(iso) {
   return new Date(y, m - 1, d);
 }
 
-/* Línea del tiempo agrupada por mes */
 function renderTimeline() {
   const groups = {};
   [...moments]
@@ -58,28 +64,28 @@ function renderTimeline() {
       (groups[month] ||= []).push(m);
     });
 
-  const list = $("timeline-list");
   Object.keys(groups).forEach((month) => {
     const cards = el("div", { className: "cards" });
     groups[month].forEach((m) => {
       const d = parseDate(m.date);
       const img = el("img", { src: m.photo, alt: m.title, loading: "lazy", width: 800, height: 600 });
       img.onerror = () => img.remove();
-      const card = el("article", { className: "card" }, [
-        el("figure", {}, [img]),
-        el("div", { className: "card-body" }, [
-          el("time", { dateTime: m.date, textContent: `${d.getDate()} de ${MONTHS[d.getMonth()]}` }),
-          el("h4", { textContent: m.title }),
-          el("p", { textContent: m.context })
+      cards.append(
+        el("article", { className: "card" + (m.final ? " card-final" : "") }, [
+          el("figure", {}, [img]),
+          el("div", { className: "card-body" }, [
+            el("time", { dateTime: m.date, textContent: `${d.getDate()} de ${MONTHS[d.getMonth()]}` }),
+            el("h4", { textContent: m.title }),
+            el("p", { textContent: m.context })
+          ])
         ])
-      ]);
-      cards.append(card);
+      );
     });
-    list.append(el("div", { className: "month" }, [el("h3", { textContent: MONTHS[month][0].toUpperCase() + MONTHS[month].slice(1) }), cards]));
+    const name = MONTHS[month][0].toUpperCase() + MONTHS[month].slice(1);
+    $("timeline-list").append(el("div", { className: "month" }, [el("h3", { textContent: name }), cards]));
   });
 }
 
-/* Canciones con enlace externo */
 function renderMusic() {
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   songs.forEach((s) => {
@@ -97,17 +103,44 @@ function renderMusic() {
   });
 }
 
-/* Cápsula: contador, frase, lugares y notas */
+/* Cápsula: días entre boleto y concierto (cuenta una vez al verse) */
 function renderCapsule() {
-  const start = new Date(2026, 0, 1);
-  const days = Math.min(365, Math.floor((new Date() - start) / 86400000) + 1);
-  $("days-count").textContent = Math.max(days, 0);
+  const total = Math.round((parseDate(trip.concertDate) - parseDate(trip.saleDate)) / 86400000);
+  const out = $("days-count");
+  out.textContent = reduceMotion ? total : 0;
   $("cap-phrase").textContent = `“${capsule.phrase}”`;
   capsule.places.forEach((p) => $("cap-places").append(el("li", { textContent: p })));
   capsule.notes.forEach((n) => $("cap-notes").append(el("li", { textContent: n })));
+  if (reduceMotion) return;
+
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    io.disconnect();
+    const start = performance.now(), dur = 1200;
+    (function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      out.textContent = Math.round(total * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    })(start);
+  }, { threshold: 0.6 });
+  io.observe(out);
+}
+
+/* Barra de progreso: escribe transform directo, sin re-render */
+function initProgress() {
+  const bar = $("progress");
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 }
 
 renderTimeline();
 renderMusic();
 renderCapsule();
+initProgress();
 $("closing-text").textContent = closing;

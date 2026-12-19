@@ -3,55 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi 2026 · Recuerdos del año</title>
-  <meta name="description" content="Un álbum en línea con los momentos, canciones y detalles que marcaron 2026.">
+  <title>Thayli · Del boleto al concierto</title>
+  <meta name="description" content="Un recuerdo para Thayli: de la venta de boletos en mayo al concierto de Stray Kids en septiembre de 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <nav class="nav" aria-label="Secciones">
     <a href="#timeline">Momentos</a>
-    <a href="#musica">Música</a>
+    <a href="#musica">Canciones</a>
     <a href="#detalles">Detalles</a>
     <a href="#cierre">Cierre</a>
   </nav>
 
   <header id="hero" class="hero">
-    <p class="hero-year" aria-hidden="true">2026</p>
-    <div class="hero-body">
-      <h1>Tu nombre o apodo</h1>
-      <p class="hero-phrase">Un año de cosas pequeñas que se quedaron.</p>
-      <a class="btn" href="#timeline">
-        <span>Ver mi año</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6"/></svg>
-      </a>
+    <div class="ticket">
+      <div class="ticket-main">
+        <p class="ticket-for">Para</p>
+        <h1>Thayli</h1>
+        <p class="ticket-phrase">Del primer clic en la fila virtual al último grito en el concierto.</p>
+        <a class="btn" href="#timeline">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6"/></svg>
+          <span>Ver el camino</span>
+        </a>
+      </div>
+      <div class="ticket-stub" aria-hidden="true">
+        <p>Stray Kids</p>
+        <strong>2026</strong>
+        <p>Mayo a septiembre</p>
+      </div>
     </div>
   </header>
 
   <main>
     <section id="timeline" class="section" aria-labelledby="t-title">
-      <h2 id="t-title">Momentos del año</h2>
+      <h2 id="t-title">Momentos del camino</h2>
       <div id="timeline-list" class="timeline"></div>
     </section>
 
-    <section id="musica" class="section section-alt" aria-labelledby="m-title">
-      <h2 id="m-title">Canciones del año</h2>
+    <section id="musica" class="section section-dark" aria-labelledby="m-title">
+      <h2 id="m-title">Canciones que sonaron</h2>
       <ul id="music-list" class="songs"></ul>
     </section>
 
     <section id="detalles" class="section" aria-labelledby="d-title">
-      <h2 id="d-title">Cápsula del año</h2>
+      <h2 id="d-title">Cápsula</h2>
       <div class="capsule">
         <div class="cap cap-counter">
-          <p class="cap-num" id="days-count">0</p>
-          <p class="cap-label">días vividos en 2026</p>
+          <p class="cap-num"><span id="days-count">0</span></p>
+          <p class="cap-label">días entre el boleto y el concierto</p>
         </div>
-        <div class="cap cap-quote">
-          <p id="cap-phrase"></p>
-        </div>
+        <div class="cap cap-quote"><p id="cap-phrase"></p></div>
         <div class="cap">
           <h3>Lugares</h3>
           <ul id="cap-places" class="chips"></ul>
